@@ -37,6 +37,7 @@
 
         // create a function that calculates the highest score
         var calcHighScore = function () {
+            highScore = currentScores[0];
             for (var i = 0; i < currentScores.length; i++) {
                 if (highScore < currentScores[i]) {
                     highScore = currentScores[i];
@@ -58,10 +59,11 @@
 
         // create a function that displays the test scores on the page
         var processEntries = function () {
-            entry = parseInt($("score").value);
+            var rawScore = $("score").value.trim();
+            entry = Number(rawScore);
             var isValid = true;
 
-            if (isNaN(entry)) {
+            if (!/^[+-]?\d+$/.test(rawScore) || !Number.isSafeInteger(entry)) {
                 $("score_error").textContent = "Please enter a whole number.";
                 isValid = false;
             }
